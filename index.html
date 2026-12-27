@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Кружки</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.telegram.org; media-src blob:; worker-src blob: 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Кружки">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181c);--ink:light-dark(#15191d,#f2f5f7);--soft:light-dark(#5b6670,#a3afb9);--field:light-dark(#eef2f5,#232a31);--blue:#0b7fc2;--bad:light-dark(#b3261e,#ff9c94)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px)}
+main{max-width:420px;margin:auto}
+h1{font-size:32px;line-height:1.1;margin:0 0 16px}
+p{margin:0 0 14px}
+ol{padding-left:22px;margin:0 0 16px}li{margin-bottom:8px}
+a{color:light-dark(#0a6da8,#6cc4f5)}
+button,.pick,input[type=password]{display:block;width:100%;min-height:54px;border:0;border-radius:14px;font:inherit;font-weight:600;line-height:1.2;padding:16px;margin:0 0 12px;text-align:center}
+button,.pick{background:var(--blue);color:#fff;cursor:pointer}
+button.plain{background:var(--field);color:var(--ink)}
+button:disabled{opacity:.5}
+button:focus-visible,.pick:focus-within,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input[type=password]{background:var(--field);color:var(--ink);text-align:left;font-weight:400}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+#stage{width:min(100%,46dvh);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--field);margin:0 auto 14px;touch-action:none;cursor:grab}
+#stage video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.hint{color:var(--soft);font-size:15px;text-align:center}
+progress{width:100%;height:10px;accent-color:var(--blue);margin-bottom:8px}
+#msg{min-height:1.5em;font-weight:600}#msg.bad{color:var(--bad)}
+.link{background:none;color:var(--soft);font-weight:400;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Кружки</h1>
+
+<section id="setup" hidden>
+  <ol>
+    <li>В Telegram откройте <a href="https://t.me/BotFather">@BotFather</a> и отправьте <b>/newbot</b>. Он попросит имя и адрес бота, адрес должен заканчиваться на bot.</li>
+    <li>Скопируйте токен из ответа и вставьте сюда. Он останется только на этом телефоне.</li>
+  </ol>
+  <input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Токен бота" aria-label="Токен бота">
+  <button id="connect">Подключить</button>
+</section>
+
+<section id="start" hidden>
+  <p>Токен подошёл. Теперь откройте <a id="botlink">своего бота</a>, нажмите «Старт» и вернитесь сюда.</p>
+  <button id="yes" hidden></button>
+  <button id="no" class="plain" hidden>Нет, это не я</button>
+</section>
+
+<section id="work" hidden>
+  <div id="edit" hidden>
+    <div id="stage"><video id="preview" muted loop playsinline autoplay></video></div>
+    <p class="hint" id="info"></p>
+    <button id="send">Сделать кружок</button>
+  </div>
+  <progress id="bar" max="1" value="0" hidden></progress>
+  <label class="pick" id="pick"><span id="picktext">Выбрать видео</span><input id="file" type="file" accept="video/*"></label>
+</section>
+
+<p id="msg" role="status"></p>
+<a id="open" hidden>Открыть бота в Telegram</a>
+<button id="reset" class="link" hidden>Отключить бота на этом телефоне</button>
+</main>
+<script src="mediabunny.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
