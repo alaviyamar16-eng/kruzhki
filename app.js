@@ -14,7 +14,7 @@ async function api(token, method, params = {}) {
   for (const [k, v] of Object.entries(params)) v instanceof Blob ? body.append(k, v, 'note.mp4') : body.append(k, v);
   let r;
   try {
-    r = await fetch(`https://api.telegram.org/bot${token}/${method}`, { method: 'POST', body });
+    r = await fetch(`https://api.telegram.org/bot${token}/${method}`, { method: 'POST', body: Object.keys(params).length ? body : undefined }); // пустую форму Telegram отклоняет
   } catch {
     throw new Error('Нет связи с Telegram. Проверьте интернет или включите VPN и нажмите ещё раз.');
   }
